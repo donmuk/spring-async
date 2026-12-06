@@ -20,7 +20,7 @@ public class StudentService {
 	}
 
 	public Student findOne(int id) {
-		return studentRepository.findOne(id);
+		return studentRepository.findById(id).orElse(null);
 	}
 
 	@Async
@@ -30,6 +30,6 @@ public class StudentService {
 	
 	@Async
 	public void delete(int id){
-		studentRepository.delete(id);
+		studentRepository.deleteById(id);
 	}
 }
